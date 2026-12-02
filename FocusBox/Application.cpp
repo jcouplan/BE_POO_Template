@@ -3,7 +3,6 @@
 Application::Application()
     : bouton("Bouton", D5),
       potentiometre("Potentiometre", A0),
-      touch("Touch", D6),
       ultrason("Ultrason", D7),
       led(D3),
       buzzer(D6),
@@ -29,7 +28,6 @@ void Application::init() {
 
     bouton.init();
     potentiometre.init();
-    touch.init();
     ultrason.init();
     led.init();
     buzzer.init();

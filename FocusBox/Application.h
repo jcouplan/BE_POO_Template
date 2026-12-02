@@ -5,7 +5,6 @@
 #include <vector>
 
 // Capteurs
-#include "CapteurTouch.h"
 #include "CapteurUltrason.h"
 #include "CapteurPotentiometre.h"
 #include "CapteurBouton.h"
@@ -20,7 +19,6 @@ class Application {
 private:
     CapteurBouton bouton;
     CapteurPotentiometre potentiometre;
-    CapteurTouch touch;
     CapteurUltrason ultrason;
 
     Led led;
