@@ -7,7 +7,7 @@
 class EcranLCD : public Actionneur {
 private:
     rgb_lcd lcd;
-
+    String dernierMessage;
 public:
     EcranLCD();
 

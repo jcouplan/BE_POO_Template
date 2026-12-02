@@ -13,6 +13,11 @@ float CapteurUltrason::lireValeur() {
     digitalWrite(broche, LOW);
 
     pinMode(broche, INPUT);
-    long duree = pulseIn(broche, HIGH, 30000);
+    unsigned long duree = pulseIn(broche, HIGH, 30000);
+
+    if (duree == 0) {
+        return -1;
+    }
+
     return duree * 0.034 / 2.0;
 }

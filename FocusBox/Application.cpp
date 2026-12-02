@@ -41,12 +41,14 @@ void Application::init() {
 
     try {
         if (ultrason.lireValeur() < 0) {
-            throw "Erreur : capteur ultrason debranche !";
+            throw "Erreur : aucun echo ultrason recu !";
         }
-        Serial.println("Tous les capteurs sont prets.");
+
+        Serial.println("Capteur ultrason : mesure valide.");
     }
     catch (const char* msg) {
         Serial.println(msg);
+        lcd.afficherMessage("Verifier capteur");
     }
 }
 
@@ -74,11 +76,18 @@ void Application::run() {
     }
     else {
         float distance = ultrason.lireValeur();
-        if (distance > 80) {
+
+        if (distance < 0) {
+            buzzer.activer();
+            lcd.afficherMessage("Pas de mesure");
+        }
+        else if (distance > 80) {
             buzzer.activer();
             lcd.afficherMessage("Reviens au PC !");
-        } else {
+        }
+        else {
             buzzer.desactiver();
+            lcd.afficherMessage("Au travail !");
         }
 
         if (millis() - debutSession >= dureeSession) {

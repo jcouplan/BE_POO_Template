@@ -6,7 +6,7 @@ Servomoteur::Servomoteur(int broche)
 
 void Servomoteur::init() {
     servo.attach(broche);
-    deverrouiller();
+    desactiver();
 }
 void Servomoteur::activer() {
     servo.write(90);  // verrouille

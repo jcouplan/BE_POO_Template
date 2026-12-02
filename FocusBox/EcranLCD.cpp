@@ -20,7 +20,13 @@ void EcranLCD::desactiver() {
 }
 
 void EcranLCD::afficherMessage(const String& message) {
+    if (message == dernierMessage) {
+        return;
+    }
+
     lcd.clear();
     lcd.setCursor(0, 0);
     lcd.print(message);
+
+    dernierMessage = message;
 }
