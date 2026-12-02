@@ -73,22 +73,42 @@ void Application::run() {
         }
     }
     else {
+        unsigned long ecoule = millis() - debutSession;
+        unsigned long restantSec = 0;
+        if (dureeSession > ecoule) {
+            restantSec = (dureeSession - ecoule) / 1000;
+        }
+        String texteTemps = "Reste: " + String(restantSec / 60) + "m " + String(restantSec % 60) + "s";
+        bool afficherTemps = ((ecoule / 1000) % 2 == 1);
+
         float distance = ultrason.lireValeur();
 
         if (distance < 0) {
             buzzer.activer();
-            lcd.afficherMessage("Pas de mesure");
+            if (afficherTemps) {
+                lcd.afficherMessage(texteTemps);
+            } else {
+                lcd.afficherMessage("Pas de mesure");
+            }
         }
         else if (distance > 80) {
             buzzer.activer();
-            lcd.afficherMessage("Reviens au PC !");
+            if (afficherTemps) {
+                lcd.afficherMessage(texteTemps);
+            } else {
+                lcd.afficherMessage("Reviens au PC !");
+            }
         }
         else {
             buzzer.desactiver();
-            lcd.afficherMessage("Au travail !");
+            if (afficherTemps) {
+                lcd.afficherMessage(texteTemps);
+            } else {
+                lcd.afficherMessage("Au travail !");
+            }
         }
 
-        if (millis() - debutSession >= dureeSession) {
+        if (ecoule >= dureeSession) {
             servo.desactiver();
             led.desactiver();
             buzzer.desactiver();
