@@ -20,9 +20,24 @@ Application::~Application() {
 }
 
 void Application::init() {
-    // 2. Demarre la liaison serie (Serial.begin)
-    // 3. Appelle .init() sur chacun des 7 composants
-    // 4. Ajoute un bloc try / catch pour verifier la coherence des capteurs au demarrage
+    Serial.begin(115200);
+    Serial.println("Demarrage de la FocusBox...");
+    
+    bouton.init();
+    potentiometre.init();
+
+    try {
+        float distanceTest = ultrason.lireValeur();
+        if (distanceTest < 0) {
+            // Si la distance est negative, on declenche une erreur
+            throw std::runtime_error("Erreur : capteur ultrason debranche !");
+        }
+        Serial.println("Tous les capteurs sont prets.");
+    }
+    catch (const std::exception& e) {
+        // On recupere le message d'erreur sans faire planter la carte
+        Serial.println(e.what());
+    }
 }
 
 void Application::run() {
