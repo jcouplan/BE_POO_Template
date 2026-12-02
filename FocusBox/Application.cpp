@@ -4,7 +4,7 @@ Application::Application()
     : bouton("Bouton", D5),
       potentiometre("Potentiometre", A0),
       ultrason("Ultrason", D7),
-      led(D3),
+      led(D9),
       buzzer(D8),
       servo(D6),
       sessionEnCours(false),
