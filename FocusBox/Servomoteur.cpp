@@ -8,10 +8,11 @@ void Servomoteur::init() {
     servo.attach(broche);
     desactiver();
 }
+
 void Servomoteur::activer() {
-    servo.write(90);  // verrouille
+    servo.write(angleVerrouille);
 }
 
 void Servomoteur::desactiver() {
-    servo.write(0);   // déverrouille
+    servo.write(angleDeverrouille);
 }

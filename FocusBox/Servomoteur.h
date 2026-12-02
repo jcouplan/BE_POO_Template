@@ -7,13 +7,15 @@
 class Servomoteur : public Actionneur {
 private:
     Servo servo;
+    const int angleVerrouille = 120;
+    const int angleDeverrouille = 0;
 
 public:
     Servomoteur(int broche);
 
-    void init() ;
-    void activer() ;
-    void desactiver() ;
+    void init();
+    void activer();
+    void desactiver();
 };
 
 #endif

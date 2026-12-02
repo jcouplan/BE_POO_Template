@@ -79,33 +79,20 @@ void Application::run() {
             restantSec = (dureeSession - ecoule) / 1000;
         }
         String texteTemps = "Reste: " + String(restantSec / 60) + "m " + String(restantSec % 60) + "s";
-        bool afficherTemps = ((ecoule / 1000) % 2 == 1);
 
         float distance = ultrason.lireValeur();
 
         if (distance < 0) {
             buzzer.activer();
-            if (afficherTemps) {
-                lcd.afficherMessage(texteTemps);
-            } else {
-                lcd.afficherMessage("Pas de mesure");
-            }
+            lcd.afficherMessage("Pas de mesure");
         }
         else if (distance > 80) {
             buzzer.activer();
-            if (afficherTemps) {
-                lcd.afficherMessage(texteTemps);
-            } else {
-                lcd.afficherMessage("Reviens au PC !");
-            }
+            lcd.afficherMessage("Reviens au PC !");
         }
         else {
             buzzer.desactiver();
-            if (afficherTemps) {
-                lcd.afficherMessage(texteTemps);
-            } else {
-                lcd.afficherMessage("Au travail !");
-            }
+            lcd.afficherMessage(texteTemps);
         }
 
         if (ecoule >= dureeSession) {
