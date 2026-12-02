@@ -10,14 +10,14 @@ La **FocusBox** tourne sur une carte **ESP8266** avec un shield Grove. Elle verr
 
 ## Matériel et branchements
 
-La carte fonctionne en **3,3 V**. Chaque module se branche sur le port correspondant :
+La carte fonctionne en **3,3 V**. Chaque module se branche sur le port correspondant du shield Grove :
 
 - **Potentiomètre** (`A0`) : régler la durée de la session (15 à 90 min)
 - **Bouton poussoir** (`D5`) : fermer la boîte et lancer le chrono
 - **Capteur à ultrasons** (`D7`) : vérifier la présence devant le PC
-- **LED** (`D3`) : indiquer qu'une session est en cours
-- **Buzzer** (`D6`) : sonner si l'utilisateur quitte son poste
-- **Servomoteur** (`D8`) : verrouiller / déverrouiller le couvercle
+- **Servomoteur** (`D6`) : verrouiller / déverrouiller le couvercle
+- **Buzzer** (`D8`) : sonner si l'utilisateur quitte son poste
+- **LED** (`D9` / port `UART0`) : indiquer qu'une session est en cours
 - **Écran LCD RGB** (`I2C` / `D1`-`D2`) : afficher la durée, le temps restant, l'état et les alertes
 
 ---
