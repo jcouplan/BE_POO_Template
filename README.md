@@ -24,11 +24,12 @@ La carte fonctionne en **3,3 V**. Chaque module se branche sur le port correspon
 
 ## Comment compiler et téléverser
 
-1. **Installer l'environnement Arduino :**
-   - Ouvrir l'**IDE Arduino** et installer le support des cartes **ESP8266** via le gestionnaire de cartes (`http://arduino.esp8266.com/stable/package_esp8266com_index.json`).
-   - Installer la bibliothèque **Grove - LCD RGB Backlight** (via *Croquis > Inclure une bibliothèque > Gérer les bibliothèques*). La bibliothèque `Servo` est déjà incluse par défaut.
+1. **Installer les cartes et bibliothèques dans l'IDE Arduino :**
+   - Installer le support des cartes **ESP8266** via le gestionnaire de cartes (`http://arduino.esp8266.com/stable/package_esp8266com_index.json`).
+   - Installer la bibliothèque de l'écran LCD : **Grove - LCD RGB Backlight** (via *Outils > Gérer les bibliothèques...* ou *Croquis > Inclure une bibliothèque > Gérer les bibliothèques*). La bibliothèque `Servo` est déjà incluse par défaut.
 2. **Configurer la carte :**
    - Dans **Outils > Type de carte**, sélectionner **NodeMCU 1.0 (ESP-12E Module)**.
+   - Dans **Outils > C++ Exceptions**, sélectionner **Enabled** (obligatoire pour la gestion d'erreurs `try / catch` au démarrage).
    - Régler **Upload Speed** sur **921600** et choisir le port **COM** de la carte.
 3. **Compiler et envoyer :**
    - Ouvrir le fichier `FocusBox/FocusBox.ino` (l'IDE charge automatiquement tous les fichiers `.h` et `.cpp` du dossier).
