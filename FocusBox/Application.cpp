@@ -5,19 +5,22 @@ Application::Application()
       potentiometre("Potentiometre", A0),
       touch("Touch", D6),
       ultrason("Ultrason", D7),
-
       led(D3),
       buzzer(D4),
       servo(D8),
-      
-      
       sessionEnCours(false),
       debutSession(0),
-      dureeSession(0)
+      dureeSession(0),
+      dernieresMinutes(-1)
 {
 }
 
 Application::~Application() {
+}
+
+Application& Application::operator+=(int minutes) {
+    historiqueSessions.push_back(minutes);
+    return *this;
 }
 
 void Application::init() {
@@ -32,11 +35,12 @@ void Application::init() {
     buzzer.init();
     servo.init();
     lcd.init();
+
+    servo.desactiver();
     lcd.afficherMessage("FocusBox prete");
 
     try {
-        float distanceTest = ultrason.lireValeur();
-        if (distanceTest < 0) {
+        if (ultrason.lireValeur() < 0) {
             throw "Erreur : capteur ultrason debranche !";
         }
         Serial.println("Tous les capteurs sont prets.");
@@ -47,23 +51,49 @@ void Application::init() {
 }
 
 void Application::run() {
-    // 5. Mode attente (!sessionEnCours) :
-    potentiometre.lireValeur()
-    if (bouton.lireValeur() == 1){
-        dureeSession = minutes * 60000UL;
-        debutSession = millis();
+    if (!sessionEnCours) {
+        int minutes = 15 + (potentiometre.lireValeur() * 75) / 1023;
 
-        servo.activer();
-        led.activer();
-        sessionEnCours = true;
-        Serial.println("session en cours")
-    } else {
-        float distance = ultrason.lireValeur();
+        if (minutes != dernieresMinutes) {
+            lcd.afficherMessage("Duree: " + String(minutes) + " min");
+            dernieresMinutes = minutes;
+        }
+
+        if (bouton.lireValeur() == 1) {
+            dureeSession = minutes * 60000UL;
+            debutSession = millis();
+
+            servo.activer();
+            led.activer();
+            lcd.afficherMessage("Au travail !");
+            Serial.println("Session demarree");
+
+            sessionEnCours = true;
+            dernieresMinutes = -1;
+        }
     }
-    //    - Si bouton appuye : lancer la session (verrouiller servo, allumer led, noter millis())
+    else {
+        float distance = ultrason.lireValeur();
+        if (distance > 80) {
+            buzzer.activer();
+            lcd.afficherMessage("Reviens au PC !");
+        } else {
+            buzzer.desactiver();
+        }
 
-    // 6. Mode travail (sessionEnCours) :
-    //    - Verifier la distance ultrason (si trop loin -> activer buzzer, sinon desactiver)
-    //    - Si temps ecoule (millis() - debutSession >= dureeSession) :
-    //      deverrouiller servo, eteindre led, enregistrer dans historiqueSessions, repasser a false
+        if (millis() - debutSession >= dureeSession) {
+            servo.desactiver();
+            led.desactiver();
+            buzzer.desactiver();
+            lcd.afficherMessage("Session finie !");
+            Serial.println("Session terminee !");
+
+            *this += (dureeSession / 60000);
+
+            sessionEnCours = false;
+            delay(2000);
+        }
+    }
+
+    delay(200);
 }

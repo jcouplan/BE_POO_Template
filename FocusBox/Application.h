@@ -3,9 +3,6 @@
 
 #include <Arduino.h>
 #include <vector>
-#include <stdexcept>
-#include <ESP8266WiFi.h>
-#include <ESP8266WebServer.h>
 
 // Capteurs
 #include "CapteurTouch.h"
@@ -34,7 +31,8 @@ private:
     bool sessionEnCours;
     unsigned long debutSession;
     unsigned long dureeSession;
-    
+    int dernieresMinutes;
+
     std::vector<int> historiqueSessions;
 
 public:
@@ -43,6 +41,8 @@ public:
 
     void init();
     void run();
+
+    Application& operator+=(int minutes);
 };
 
 #endif
