@@ -18,7 +18,7 @@ La carte fonctionne en **3,3 V**. Chaque module se branche sur le port correspon
 - **LED** (`D3`) : indiquer qu'une session est en cours
 - **Buzzer** (`D6`) : sonner si l'utilisateur quitte son poste
 - **Servomoteur** (`D8`) : verrouiller / déverrouiller le couvercle
-- **Écran LCD RGB** (`I2C` / `D1`-`D2`) : afficher la durée, l'état et les alertes
+- **Écran LCD RGB** (`I2C` / `D1`-`D2`) : afficher la durée, le temps restant, l'état et les alertes
 
 ---
 
@@ -41,7 +41,7 @@ La carte fonctionne en **3,3 V**. Chaque module se branche sur le port correspon
 1. **Démarrage :** À l'allumage, le servomoteur est en position ouverte et l'écran LCD affiche `FocusBox prete`, suivi de la durée réglée.
 2. **Réglage du temps :** Tourner le potentiomètre pour choisir une durée entre **15 et 90 minutes** (mise à jour en direct sur l'écran).
 3. **Lancement de la session :** Poser le téléphone dans la boîte, fermer le couvercle et appuyer sur le **bouton poussoir**. Le servomoteur verrouille la boîte, la LED s'allume et l'écran affiche `Au travail !`.
-4. **Pendant la session :** Le capteur à ultrasons mesure en continu la distance devant le PC. Si l'utilisateur s'éloigne à plus de **80 cm**, le buzzer sonne et l'écran affiche `Reviens au PC !` jusqu'à son retour.
+4. **Pendant la session :** L'écran alterne toutes les secondes entre l'état (`Au travail !` / `Reviens au PC !`) et le temps restant (`Reste: XXm XXs`). Le capteur à ultrasons mesure en continu la distance devant le PC : si l'utilisateur s'éloigne à plus de **80 cm**, le buzzer sonne jusqu'à son retour.
 5. **Fin du chrono :** Une fois le temps écoulé, le servomoteur déverrouille la boîte, la LED s'éteint, l'écran affiche `Session finie !` et la durée est ajoutée à l'historique.
 
 ---

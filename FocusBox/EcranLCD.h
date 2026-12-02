@@ -15,7 +15,6 @@ public:
     void activer();
     void desactiver();
     void afficherMessage(const String& message);
-    void afficherMessage(const String& ligne1, const String& ligne2);
 };
 
 #endif
