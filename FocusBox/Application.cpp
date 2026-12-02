@@ -6,7 +6,7 @@ Application::Application()
       touch("Touch", D6),
       ultrason("Ultrason", D7),
       led(D3),
-      buzzer(D4),
+      buzzer(D6),
       servo(D8),
       sessionEnCours(false),
       debutSession(0),
