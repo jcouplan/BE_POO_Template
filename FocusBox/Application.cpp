@@ -10,6 +10,7 @@ Application::Application()
       buzzer(D4),
       servo(D8),
       
+      
       sessionEnCours(false),
       debutSession(0),
       dureeSession(0)
@@ -22,27 +23,43 @@ Application::~Application() {
 void Application::init() {
     Serial.begin(115200);
     Serial.println("Demarrage de la FocusBox...");
-    
+
     bouton.init();
     potentiometre.init();
+    touch.init();
+    ultrason.init();
+    led.init();
+    buzzer.init();
+    servo.init();
+    lcd.init();
+    lcd.afficherMessage("FocusBox prete");
 
     try {
         float distanceTest = ultrason.lireValeur();
         if (distanceTest < 0) {
-            // Si la distance est negative, on declenche une erreur
-            throw std::runtime_error("Erreur : capteur ultrason debranche !");
+            throw "Erreur : capteur ultrason debranche !";
         }
         Serial.println("Tous les capteurs sont prets.");
     }
-    catch (const std::exception& e) {
-        // On recupere le message d'erreur sans faire planter la carte
-        Serial.println(e.what());
+    catch (const char* msg) {
+        Serial.println(msg);
     }
 }
 
 void Application::run() {
     // 5. Mode attente (!sessionEnCours) :
-    //    - Lire le potentiometre et convertir en duree (en ms)
+    potentiometre.lireValeur()
+    if (bouton.lireValeur() == 1){
+        dureeSession = minutes * 60000UL;
+        debutSession = millis();
+
+        servo.activer();
+        led.activer();
+        sessionEnCours = true;
+        Serial.println("session en cours")
+    } else {
+        float distance = ultrason.lireValeur();
+    }
     //    - Si bouton appuye : lancer la session (verrouiller servo, allumer led, noter millis())
 
     // 6. Mode travail (sessionEnCours) :

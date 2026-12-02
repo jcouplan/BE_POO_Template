@@ -17,6 +17,7 @@
 #include "Led.h"
 #include "Buzzer.h"
 #include "Servomoteur.h"
+#include "EcranLCD.h"
 
 class Application {
 private:
@@ -28,6 +29,7 @@ private:
     Led led;
     Buzzer buzzer;
     Servomoteur servo;
+    EcranLCD lcd;
 
     bool sessionEnCours;
     unsigned long debutSession;
